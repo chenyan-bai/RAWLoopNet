@@ -1,0 +1,12 @@
+# Local settings and Python caches
+.idea/
+.env
+.venv/
+__pycache__/
+*.py[cod]
+
+# Training artifacts
+lightning_logs/
+output_images/
+runs/
+*.ckpt
