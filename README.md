@@ -170,8 +170,3 @@ For inverse prediction, first edit `out_path` in `ParamISP.predict_step` in [`mo
 ```bash
 python -m models.paramisp -o d7000-baseline --inverse predict --camera D7000 --ckpt final
 ```
-
-### Known limitations
-
-- **Joint testing.** `ParamISPJointly.test_step` expects three outputs, while `forward` returns two. Use the joint validation metrics for monitoring. The joint `test` path needs a code change before it can report held-out results.
-- **Standalone optical estimator.** In `models/Paramisp_Myself.py`, `test_step` calls `.clip()` on the tuple returned by `forward`. The prediction metadata writer also indexes the batch dimension as if it contained the four settings. Use this module for branch training and the joint entry point for paired image export.
