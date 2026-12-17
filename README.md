@@ -1,6 +1,6 @@
 # RAWLoopNet
 
-RAWLoopNet learns a **RAW → RGB → RAW** loop from paired Bayer RAW and RGB images. The forward image signal processor (ISP) renders a color image. The inverse ISP takes that rendering as input and reconstructs the original sensor mosaic. During joint training, the model compares both outputs with their respective ground truths.
+RAWLoopNet learns a **RAW → sRGB → RAW** loop from paired Bayer RAW and sRGB images with predicted optical parameters. The forward image signal processor (ISP) renders a color image. The inverse ISP takes that rendering as input and reconstructs the original RAW. During joint training, the model compares both outputs with their respective ground truths.
 
 Each branch estimates focal length, aperture (f-number), exposure time, and ISO sensitivity. A frozen ResNet-50 and four image statistics (brightness, contrast, edge strength, and saturation) provide features for the estimator. The predicted settings, white balance, and camera color matrix condition the local and global image processing networks.
 
