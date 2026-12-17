@@ -112,7 +112,7 @@ Each branch minimizes an L1 image loss after removing a two-pixel border, plus 0
 
 ### Optional branch initialization
 
-Train the forward and inverse branches separately with `models.Paramisp_Myself`. The module name is case-sensitive. The default direction is RAW to RGB. Place `--inverse` before `train` for RGB to RAW.
+Train the forward and inverse branches separately with `models.Paramisp_Myself`. The module name is case-sensitive. The default direction is RAW to sRGB. Place `--inverse` before `train` for sRGB to RAW.
 
 ```bash
 python -m models.Paramisp_Myself -o d7000-fwd train --camera D7000 --max-epochs 100
@@ -128,7 +128,7 @@ The joint model loads each branch's state dictionary strictly. Checkpoints from 
 
 ### Monitor and resume
 
-By default, each run writes TensorBoard events to `runs/<name>/train/` and checkpoints to `runs/<name>/checkpoints/`. Joint validation logs PSNR and SSIM for both the rendered RGB and reconstructed RAW. The `best_raw-*`, `best_rgb-*`, and `best_avg-*` checkpoints track RAW PSNR, RGB PSNR, and their arithmetic mean, respectively.
+By default, each run writes TensorBoard events to `runs/<name>/train/` and checkpoints to `runs/<name>/checkpoints/`. Joint validation logs PSNR and SSIM for both the rendered sRGB and reconstructed RAW. The `best_raw-*`, `best_rgb-*`, and `best_avg-*` checkpoints track RAW PSNR, sRGB PSNR, and their arithmetic mean, respectively.
 
 ```bash
 tensorboard --logdir runs
